@@ -1,0 +1,2077 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LEVEL 22 UNLOCKED — DIMAS EFENDI</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --bg-dark: #060913;
+      --bg-card: rgba(15, 22, 41, 0.92);
+      --accent-cyan: #38bdf8;
+      --accent-val: #ff4655;
+      --accent-gold: #fbbf24;
+      --accent-green: #4ade80;
+      --accent-purple: #a855f7;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* Background Aurora & Grid Retro */
+    .aurora-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      background: 
+        radial-gradient(circle at 20% 25%, rgba(56, 189, 248, 0.22), transparent 45%),
+        radial-gradient(circle at 80% 30%, rgba(255, 70, 85, 0.22), transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(168, 85, 247, 0.2), transparent 50%);
+      animation: auroraShift 8s ease-in-out infinite alternate;
+    }
+
+    .cyber-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image: 
+        linear-gradient(rgba(56, 189, 248, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.07) 1px, transparent 1px);
+      background-size: 36px 36px;
+      pointer-events: none;
+    }
+
+    #bg-particles {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .pixel-font {
+      font-family: 'Press Start 2P', cursive;
+      line-height: 1.5;
+    }
+
+    /* Tombol Pojok Kanan Atas */
+    .top-controls {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 1300;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 7px;
+    }
+
+    .icon-pill {
+      background: rgba(15, 23, 42, 0.94);
+      border: 2px solid rgba(56, 189, 248, 0.55);
+      color: var(--accent-cyan);
+      padding: 8px 11px;
+      border-radius: 99px;
+      font-size: 0.6rem;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: 0.2s;
+    }
+
+    .icon-pill:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+      transform: scale(1.06);
+    }
+
+    .icon-pill.bgm-active {
+      border-color: var(--accent-val);
+      color: #ff8a93;
+      box-shadow: 0 0 14px rgba(255, 70, 85, 0.5);
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* 1. START SCREEN */
+    #start-screen {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .badge-alert {
+      background: rgba(255, 70, 85, 0.16);
+      border: 1px solid var(--accent-val);
+      color: #ff8a93;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.68rem;
+      margin-bottom: 24px;
+      animation: pulse 2s infinite;
+      box-shadow: 0 0 20px rgba(255, 70, 85, 0.35);
+    }
+
+    .hero-title {
+      font-size: clamp(1.35rem, 4.2vw, 2.2rem);
+      background: linear-gradient(90deg, #fbbf24, #ff4655, #38bdf8, #fbbf24);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shineText 3.5s linear infinite, floatTitle 3s ease-in-out infinite;
+      margin-bottom: 22px;
+    }
+
+    .player-info-box {
+      background: var(--bg-card);
+      backdrop-filter: blur(10px);
+      border: 2px solid #26334d;
+      border-radius: 14px;
+      padding: 20px;
+      width: 100%;
+      max-width: 450px;
+      margin-bottom: 32px;
+      text-align: left;
+      font-size: 0.9rem;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
+    }
+
+    .player-info-box p {
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed #2d3b59;
+      padding-bottom: 6px;
+    }
+
+    .player-info-box p:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .player-info-box span.val {
+      color: var(--accent-cyan);
+      font-weight: 700;
+    }
+
+    .btn-start {
+      background: linear-gradient(135deg, var(--accent-val), #e11d48, #3b82f6);
+      background-size: 200% 200%;
+      color: #ffffff;
+      border: none;
+      padding: 18px 30px;
+      font-size: 0.85rem;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 0 30px rgba(255, 70, 85, 0.65);
+      transition: transform 0.2s, box-shadow 0.2s;
+      animation: gradientMove 3s ease infinite;
+    }
+
+    .btn-start:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 0 45px rgba(56, 189, 248, 0.85);
+    }
+
+    /* MAIN CONTENT */
+    #main-content {
+      display: none;
+      padding-top: 56px;
+      padding-bottom: 70px;
+      animation: fadeIn 0.8s ease forwards;
+    }
+
+    .section-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 26px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+      position: relative;
+    }
+
+    .section-header {
+      font-size: 0.88rem;
+      color: var(--accent-cyan);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* 2. PLAYER STATS */
+    .profile-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    @media (min-width: 600px) {
+      .profile-grid {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    .avatar-box {
+      width: 150px;
+      height: 150px;
+      border-radius: 18px;
+      border: 3px solid var(--accent-val);
+      overflow: hidden;
+      flex-shrink: 0;
+      margin: 0 auto;
+      background: #1e293b;
+      animation: glowAvatar 2.5s infinite alternate;
+    }
+
+    .avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .stats-list { flex: 1; }
+    .stat-item { margin-bottom: 12px; }
+
+    .stat-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .progress-bg {
+      background: #090e1a;
+      height: 10px;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 99px;
+      width: 0%;
+      transition: width 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-explode-photos {
+      margin-top: 20px;
+      width: 100%;
+      background: linear-gradient(135deg, #ff4655, #8b5cf6, #38bdf8, #fbbf24);
+      background-size: 300% 300%;
+      color: white;
+      border: 2px solid rgba(255,255,255,0.45);
+      padding: 16px;
+      border-radius: 14px;
+      font-size: 0.74rem;
+      cursor: pointer;
+      box-shadow: 0 0 28px rgba(255, 70, 85, 0.6);
+      transition: 0.25s;
+      animation: gradientMove 3s ease infinite;
+    }
+
+    .btn-explode-photos:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 42px rgba(56, 189, 248, 0.9);
+    }
+
+    /* 3. DUAL LIVE TIME COUNTERS */
+    .dual-timer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 620px) {
+      .dual-timer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .timer-panel {
+      background: #090e1a;
+      border: 1px solid #2d3b59;
+      border-radius: 14px;
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .timer-panel.duo-panel {
+      border-color: rgba(255, 70, 85, 0.55);
+      box-shadow: inset 0 0 20px rgba(255, 70, 85, 0.08);
+    }
+
+    .timer-panel.world-panel {
+      border-color: rgba(56, 189, 248, 0.5);
+      box-shadow: inset 0 0 20px rgba(56, 189, 248, 0.08);
+    }
+
+    .timer-badge {
+      font-size: 0.6rem;
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .badge-world { background: rgba(56, 189, 248, 0.15); color: var(--accent-cyan); }
+    .badge-duo { background: rgba(255, 70, 85, 0.18); color: #ff8a93; }
+
+    .timer-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .counter-boxes {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .c-box {
+      background: #11182c;
+      border: 1px solid #26334d;
+      border-radius: 10px;
+      padding: 10px 4px;
+      text-align: center;
+    }
+
+    .c-num {
+      font-family: 'Press Start 2P', cursive;
+      font-size: 0.76rem;
+      display: block;
+      margin-bottom: 4px;
+      color: var(--text-main);
+    }
+
+    .c-lbl {
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    /* 4. NIGHT MARKET GACHA & SPIKE DEFUSE */
+    .arcade-combo-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 620px) {
+      .arcade-combo-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .arcade-box {
+      background: #090e1a;
+      border: 2px solid #2d3b59;
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .gacha-display {
+      background: linear-gradient(145deg, #131c33, #0b1120);
+      border: 2px solid var(--accent-gold);
+      border-radius: 12px;
+      padding: 16px 10px;
+      margin: 12px 0;
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 18px rgba(251, 191, 36, 0.15);
+    }
+
+    .gacha-icon { font-size: 2.3rem; margin-bottom: 6px; transition: transform 0.15s; }
+    .gacha-title { font-size: 0.85rem; font-weight: 700; color: var(--accent-gold); }
+    .gacha-desc { font-size: 0.76rem; color: var(--text-muted); margin-top: 3px; }
+
+    .spike-core {
+      background: radial-gradient(circle, rgba(255, 70, 85, 0.18), #0b1120);
+      border: 2px solid var(--accent-val);
+      border-radius: 12px;
+      padding: 16px 10px;
+      margin: 12px 0;
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .spike-core.danger-blink { animation: spikeFlash 0.35s infinite alternate; }
+
+    .spike-bar-bg {
+      width: 100%;
+      height: 10px;
+      background: #1e293b;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .spike-bar-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-green));
+      transition: width 0.1s linear;
+    }
+
+    .btn-mini-action {
+      width: 100%;
+      padding: 13px 10px;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.66rem;
+      color: #fff;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .btn-gacha { background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 0 18px rgba(245, 158, 11, 0.4); }
+    .btn-spike { background: linear-gradient(135deg, #ff4655, #be123c); box-shadow: 0 0 18px rgba(255, 70, 85, 0.45); }
+    .btn-mini-action:active { transform: scale(0.95); }
+
+    /* =========================================================
+       5. MINI-GAME DINO RUNNER: ROAD TO YOU (DIMAS -> KAMU)
+       ========================================================= */
+    #dino-game-wrapper {
+      background: linear-gradient(180deg, #0b1224 0%, #131e3a 100%);
+      border: 2px solid rgba(56, 189, 248, 0.45);
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .dino-stage-area {
+      position: relative;
+      width: 100%;
+      height: 235px;
+    }
+
+    #dino-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    /* POP-UP FOTO BERDUA DI TENGAH GAME SAAT FINISH */
+    #dino-win-popup {
+      position: absolute;
+      inset: 0;
+      background: rgba(6, 10, 22, 0.86);
+      backdrop-filter: blur(6px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px;
+      z-index: 20;
+      animation: popWinIn 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    .couple-popup-photos {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .couple-photo-frame {
+      width: 86px;
+      height: 86px;
+      border-radius: 18px;
+      padding: 3px;
+      background: linear-gradient(135deg, #fbbf24, #ff4655, #38bdf8, #f472b6);
+      box-shadow: 0 0 22px rgba(255, 70, 85, 0.75);
+      overflow: hidden;
+    }
+
+    .couple-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 15px;
+      display: block;
+    }
+
+    .couple-heart-bridge {
+      font-size: 1.7rem;
+      animation: heartBeat 0.85s infinite alternate;
+      filter: drop-shadow(0 0 10px rgba(255, 70, 85, 0.9));
+    }
+
+    .win-popup-title {
+      color: var(--accent-green);
+      font-size: 0.74rem;
+      margin-bottom: 5px;
+      text-shadow: 0 0 12px rgba(74, 222, 128, 0.6);
+    }
+
+    .win-popup-sub {
+      color: #f8fafc;
+      font-size: 0.8rem;
+      max-width: 440px;
+    }
+
+    .dino-controls-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      background: #070b14;
+      border-top: 1px solid #26334d;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      gap: 8px;
+    }
+
+    .btn-jump-mobile {
+      background: linear-gradient(135deg, var(--accent-cyan), #2563eb);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.65rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-jump-mobile:active {
+      transform: scale(0.93);
+    }
+
+    /* 6. BOSS BATTLE DUO QUIZ */
+    .boss-stage {
+      background: linear-gradient(180deg, #131c33, #090e1a);
+      border: 2px solid #2d3b59;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+      text-align: center;
+      position: relative;
+    }
+
+    .boss-stage.shake {
+      animation: screenShake 0.35s ease;
+      border-color: var(--accent-val);
+    }
+
+    .boss-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.66rem;
+      margin-bottom: 6px;
+    }
+
+    .boss-hp-bg {
+      background: #1e293b;
+      height: 14px;
+      border-radius: 99px;
+      overflow: hidden;
+      border: 1px solid #475569;
+      margin-bottom: 14px;
+    }
+
+    .boss-hp-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #ff4655, #f97316, #fbbf24);
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .boss-sprite {
+      font-size: 3.3rem;
+      display: inline-block;
+      animation: bossHover 1.8s ease-in-out infinite;
+    }
+
+    .boss-dialogue {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-top: 8px;
+      font-style: italic;
+    }
+
+    .quiz-question {
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin-bottom: 14px;
+      color: var(--accent-gold);
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .quiz-btn {
+      background: #090e1a;
+      border: 1px solid #2d3b59;
+      color: var(--text-main);
+      padding: 13px 16px;
+      border-radius: 10px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .quiz-btn:hover {
+      border-color: var(--accent-cyan);
+      background: #17233b;
+      transform: translateX(6px);
+    }
+
+    .quiz-feedback {
+      margin-top: 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      min-height: 24px;
+    }
+
+    /* 7. FINAL MESSAGE */
+    .rpg-dialog {
+      background: #090e1a;
+      border: 2px solid var(--accent-cyan);
+      border-radius: 12px;
+      padding: 20px;
+      font-size: 0.95rem;
+      min-height: 160px;
+      white-space: pre-line;
+      box-shadow: inset 0 0 22px rgba(56, 189, 248, 0.12);
+    }
+
+    .btn-replay {
+      display: inline-block;
+      margin-top: 20px;
+      background: transparent;
+      border: 1px solid var(--text-muted);
+      color: var(--text-muted);
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.7rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-replay:hover {
+      border-color: var(--text-main);
+      color: var(--text-main);
+    }
+
+    /* =========================================================
+       19 FOTO BERHAMBURAN BESAR, HEBOH, TEBAL & BERGERAK
+       ========================================================= */
+    #photo-burst-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      overflow: hidden;
+    }
+
+    .shockwave-ring {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 8px solid var(--accent-val);
+      box-shadow: 0 0 50px var(--accent-cyan), inset 0 0 35px var(--accent-gold);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 998;
+      animation: shockwaveExpand 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .burst-photo-wrapper {
+      position: absolute;
+      pointer-events: auto;
+      cursor: pointer;
+      transition: transform 0.85s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease;
+    }
+
+    .burst-photo-card {
+      width: 100%;
+      height: 100%;
+      padding: 6px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #fbbf24, #ff4655, #38bdf8, #a855f7, #4ade80);
+      background-size: 300% 300%;
+      box-shadow: 
+        0 18px 40px rgba(0, 0, 0, 0.88),
+        0 0 28px rgba(255, 70, 85, 0.85),
+        0 0 48px rgba(56, 189, 248, 0.7);
+      overflow: hidden;
+      position: relative;
+      animation: 
+        rainbowBorder 2.5s linear infinite,
+        continuousFloat var(--float-dur, 3s) ease-in-out infinite alternate;
+    }
+
+    .burst-photo-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 75%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.88), transparent);
+      transform: skewX(-25deg);
+      animation: photoShimmer 2.3s infinite;
+    }
+
+    .burst-photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 13px;
+      display: block;
+    }
+
+    .burst-photo-wrapper:hover {
+      z-index: 1250 !important;
+      transform: translate(var(--tx), var(--ty)) scale(1.32) rotate(0deg) !important;
+    }
+
+    #photo-zoom-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 17, 0.92);
+      backdrop-filter: blur(10px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: pointer;
+    }
+
+    #photo-zoom-modal img {
+      max-width: 92vw;
+      max-height: 85vh;
+      border-radius: 20px;
+      border: 4px solid var(--accent-gold);
+      box-shadow: 0 0 55px rgba(251, 191, 36, 0.8);
+      animation: zoomIn 0.25s ease;
+    }
+
+    #burst-controls {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: none;
+      gap: 10px;
+      z-index: 1280;
+      width: max-content;
+    }
+
+    .burst-pill-btn {
+      background: rgba(15, 23, 42, 0.96);
+      color: var(--accent-gold);
+      border: 2px solid var(--accent-gold);
+      padding: 12px 16px;
+      border-radius: 99px;
+      font-size: 0.65rem;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.85);
+      transition: 0.2s;
+    }
+
+    .burst-pill-btn:hover {
+      transform: scale(1.05);
+      background: var(--accent-gold);
+      color: #050811;
+    }
+
+    .cursor-spark {
+      position: fixed;
+      pointer-events: none;
+      font-size: 14px;
+      z-index: 1500;
+      animation: sparkFade 0.8s ease-out forwards;
+    }
+
+    @keyframes popWinIn {
+      0% { opacity: 0; transform: scale(0.75); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes heartBeat {
+      0% { transform: scale(0.92); }
+      100% { transform: scale(1.22); }
+    }
+
+    @keyframes spikeFlash {
+      0% { box-shadow: inset 0 0 10px rgba(255, 70, 85, 0.2); border-color: #ff4655; }
+      100% { box-shadow: inset 0 0 35px rgba(255, 70, 85, 0.85); border-color: #fbbf24; }
+    }
+
+    @keyframes screenShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px) rotate(-1deg); }
+      40% { transform: translateX(8px) rotate(1deg); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    @keyframes bossHover {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-7px) scale(1.05); }
+    }
+
+    @keyframes continuousFloat {
+      0% { transform: translateY(-11px) rotate(calc(var(--rot) - 6deg)) scale(0.97); }
+      100% { transform: translateY(11px) rotate(calc(var(--rot) + 6deg)) scale(1.04); }
+    }
+
+    @keyframes shockwaveExpand {
+      0% { width: 30px; height: 30px; opacity: 1; border-width: 12px; }
+      100% { width: 150vmax; height: 150vmax; opacity: 0; border-width: 1px; }
+    }
+
+    @keyframes rainbowBorder {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes photoShimmer {
+      0%, 50% { left: -130%; }
+      100% { left: 160%; }
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes sparkFade {
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-24px) scale(0.3); }
+    }
+
+    @keyframes auroraShift {
+      0% { transform: scale(1) translate(0, 0); }
+      100% { transform: scale(1.15) translate(-2%, 2%); }
+    }
+
+    @keyframes shineText { to { background-position: 200% center; } }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+    @keyframes floatTitle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+    @keyframes glowAvatar {
+      from { box-shadow: 0 0 14px rgba(255, 70, 85, 0.45); }
+      to { box-shadow: 0 0 32px rgba(56, 189, 248, 0.85); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="aurora-bg"></div>
+  <div class="cyber-grid"></div>
+  <canvas id="bg-particles"></canvas>
+
+  <!-- Kontrol Pojok Kanan Atas -->
+  <div class="top-controls">
+    <button class="icon-pill pixel-font bgm-active" id="bgm-btn" onclick="cycleBGMTrack()">🎵 BGM: HYPE</button>
+    <button class="icon-pill pixel-font" onclick="triggerPartyBurst()">🎉 PARTY</button>
+    <button class="icon-pill pixel-font" id="sound-btn" onclick="toggleSound()">🔊 SFX</button>
+  </div>
+
+  <!-- Layer 19 Foto Berhamburan & Zoom Modal -->
+  <div id="photo-burst-layer"></div>
+  <div id="photo-zoom-modal" onclick="this.style.display='none'">
+    <img id="zoomed-img" src="" alt="Preview">
+  </div>
+  <div id="burst-controls">
+    <button class="burst-pill-btn pixel-font" onclick="explodeMemories()">🔄 ACAK LAGI</button>
+    <button class="burst-pill-btn pixel-font" onclick="clearPhotos()">✕ TUTUP</button>
+  </div>
+
+  <!-- 1. START SCREEN -->
+  <section id="start-screen">
+    <div class="badge-alert pixel-font">MATCH FOUND // AGENT: DIMAS</div>
+    <h1 class="hero-title pixel-font">LEVEL 22 UNLOCKED!</h1>
+    
+    <div class="player-info-box">
+      <p><span>Agent Name</span> <span class="val">Dimas Efendi</span></p>
+      <p><span>Spawn Date</span> <span class="val">24 Desember 2004</span></p>
+      <p><span>Duo Locked In</span> <span class="val">15 Januari 2025 ❤️</span></p>
+      <p><span>Current Mode</span> <span class="val" style="color: var(--accent-gold);">Long Distance Relationship 🏆</span></p>
+    </div>
+
+    <button class="btn-start pixel-font" onclick="startGame()">[ PRESS START ]</button>
+  </section>
+
+  <!-- MAIN GAME SCREEN -->
+  <main id="main-content" class="container">
+
+    <!-- 2. PLAYER STATS & FOTO -->
+    <div class="section-card">
+      <h2 class="section-header pixel-font">⚡ AGENT STATS</h2>
+      <div class="profile-grid">
+        <div class="avatar-box">
+          <img src="dimas.jpeg" alt="Dimas Efendi" id="avatar-img">
+        </div>
+        <div class="stats-list">
+          <div class="stat-item">
+            <div class="stat-label"><span>Aim & Rasa Sayang</span><span>1000000000%</span></div>
+            <div class="progress-bg"><div class="progress-fill" data-width="100%" style="background: var(--accent-val);"></div></div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label"><span>Kesabaran Menghadapi Aku</span><span>100%</span></div>
+            <div class="progress-bg"><div class="progress-fill" data-width="100%" style="background: var(--accent-cyan);"></div></div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label"><span>Vibe & Selera Humor</span><span>7%</span></div>
+            <div class="progress-bg"><div class="progress-fill" data-width="7%" style="background: var(--accent-gold);"></div></div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label"><span>Cinta Aku</span><span>1000%</span></div>
+            <div class="progress-bg"><div class="progress-fill" data-width="100%" style="background: var(--accent-green);"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-explode-photos pixel-font" onclick="explodeMemories()">📸 KLIK UNTUK LEDAKKAN FOTO KENANGAN</button>
+    </div>
+
+    <!-- 3. LIVE TIME COUNTERS (DI DUNIA & BERSAMA KAMU) -->
+    <div class="section-card">
+      <h2 class="section-header pixel-font">⏱️ LIVE UPTIME TRACKER</h2>
+      <div class="dual-timer-grid">
+        
+        <div class="timer-panel world-panel">
+          <span class="timer-badge badge-world pixel-font">🌍 WAKTU DI DUNIA</span>
+          <p class="timer-sub">Sejak 24 Desember 2004:</p>
+          <div class="counter-boxes">
+            <div class="c-box"><span class="c-num" id="w-days">0</span><span class="c-lbl">Hari</span></div>
+            <div class="c-box"><span class="c-num" id="w-hours">00</span><span class="c-lbl">Jam</span></div>
+            <div class="c-box"><span class="c-num" id="w-mins">00</span><span class="c-lbl">Mnt</span></div>
+            <div class="c-box"><span class="c-num" id="w-secs" style="color: var(--accent-cyan);">00</span><span class="c-lbl">Dtk</span></div>
+          </div>
+        </div>
+
+        <div class="timer-panel duo-panel">
+          <span class="timer-badge badge-duo pixel-font">❤️ CO-OP DUO KITA</span>
+          <p class="timer-sub">Sejak 15 Januari 2025:</p>
+          <div class="counter-boxes">
+            <div class="c-box"><span class="c-num" id="d-days">0</span><span class="c-lbl">Hari</span></div>
+            <div class="c-box"><span class="c-num" id="d-hours">00</span><span class="c-lbl">Jam</span></div>
+            <div class="c-box"><span class="c-num" id="d-mins">00</span><span class="c-lbl">Mnt</span></div>
+            <div class="c-box"><span class="c-num" id="d-secs" style="color: var(--accent-val);">00</span><span class="c-lbl">Dtk</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 4. NIGHT MARKET GACHA & SPIKE DEFUSE -->
+    <div class="section-card">
+      <h2 class="section-header pixel-font">🎰 NIGHT MARKET & SPIKE OPS</h2>
+      <div class="arcade-combo-grid">
+        
+        <div class="arcade-box">
+          <span class="pixel-font" style="font-size: 0.65rem; color: var(--accent-gold);">✨ NIGHT MARKET GACHA</span>
+          <div class="gacha-display">
+            <div class="gacha-icon" id="gacha-icon">🎁</div>
+            <div class="gacha-title" id="gacha-title">Mystery Crate Lv. 22</div>
+            <div class="gacha-desc" id="gacha-desc">Spin buat klaim buff & hadiah ultah!</div>
+          </div>
+          <button class="btn-mini-action btn-gacha pixel-font" id="gacha-btn" onclick="spinGacha()">[ 🎲 SPIN GACHA ]</button>
+        </div>
+
+        <div class="arcade-box">
+          <span class="pixel-font" style="font-size: 0.65rem; color: var(--accent-val);">💣 SPIKE DEFUSE OPS</span>
+          <div class="spike-core" id="spike-box">
+            <div style="font-size: 2.2rem;" id="spike-icon">🧨</div>
+            <div style="font-size: 0.82rem; font-weight: 700; margin-top: 4px;" id="spike-status">Spike Terpasang!</div>
+            <div class="spike-bar-bg">
+              <div class="spike-bar-fill" id="spike-progress"></div>
+            </div>
+          </div>
+          <button class="btn-mini-action btn-spike pixel-font" id="spike-btn" onclick="tapDefuseSpike()">[ ⚡ TAP DEFUSE (0/10) ]</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 5. MINI-GAME: DINO RUNNER ROAD TO YOU + POP-UP FOTO BERDUA DI TENGAH -->
+    <div class="section-card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 8px;">
+        <h2 class="section-header pixel-font" style="margin-bottom: 0;">🏃‍♂️ ROAD TO YOU RUNNER</h2>
+        <span class="pixel-font" style="font-size: 0.68rem; color: var(--accent-gold);">RINTANGAN: <span id="dino-progress-text">0/8</span></span>
+      </div>
+
+      <div id="dino-game-wrapper">
+        <div class="dino-stage-area">
+          <canvas id="dino-canvas" width="660" height="235"></canvas>
+
+          <!-- POP-UP FOTO BERDUA MUNCUL DI TENGAH GAME SAAT FINISH -->
+          <div id="dino-win-popup">
+            <div class="couple-popup-photos">
+              <div class="couple-photo-frame">
+                <img src="dimasganteng.jpg" alt="Dimas" onerror="this.src='dimas.jpeg'">
+              </div>
+              <div class="couple-heart-bridge">❤️</div>
+              <div class="couple-photo-frame">
+                <img src="nadya.jpg" alt="Nanat" onerror="this.src='dimas.jpeg'">
+              </div>
+            </div>
+            <div class="win-popup-title pixel-font">YEAY! AKHIRNYA KETEMU! ❤️</div>
+            <div class="win-popup-sub">Jarak berhasil dilewati! Selamat ulang tahun ke-22, Dimas! 🎉</div>
+          </div>
+        </div>
+
+        <div class="dino-controls-bar">
+          <span>Tekan <b>SPASI / TAP</b> untuk lompatin rintangan sampai ketemu aku!</span>
+          <button class="btn-jump-mobile pixel-font" id="dino-action-btn" onclick="handleDinoAction()">[ MULAI LARI ]</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. BOSS BATTLE DUO QUIZ -->
+    <div class="section-card">
+      <h2 class="section-header pixel-font">⚔️ FINAL ROUND: DUO QUIZ</h2>
+      <div id="quiz-container">
+        <div class="boss-stage" id="boss-box">
+          <div class="boss-header pixel-font">
+            <span style="color: var(--accent-val);">👾 BOSS: RADIANT GUARDIAN</span>
+            <span style="color: var(--accent-gold);">HP: <span id="boss-hp-text">300</span>/300</span>
+          </div>
+          <div class="boss-hp-bg">
+            <div class="boss-hp-fill" id="boss-hp-bar"></div>
+          </div>
+          <div class="boss-sprite" id="boss-emoji">👾</div>
+          <p class="boss-dialogue" id="boss-taunt">"Clutch round dimulai! Jawab 3 pertanyaan ini buat menangin match!"</p>
+        </div>
+
+        <p class="quiz-question" id="quiz-q"></p>
+        <div class="quiz-options" id="quiz-opts"></div>
+        <p class="quiz-feedback" id="quiz-fb"></p>
+      </div>
+    </div>
+
+    <!-- 7. FINAL MESSAGE -->
+    <div class="section-card">
+      <h2 class="section-header pixel-font">💌 LEVEL 22 MESSAGE</h2>
+      <div class="rpg-dialog" id="typewriter-text"></div>
+      <div style="text-align: center;">
+        <button class="btn-replay pixel-font" onclick="location.reload()">[ REPLAY LEVEL ]</button>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. DAFTAR 19 FOTO KENANGAN
+    // =========================================================================
+    const memoryPhotos = [
+      "dimas1.jpeg", "dimas2.jpeg", "dimas3.jpg", "dimas4.jpg", "dimas5.jpg",
+      "dimas6.jpg", "dimas7.jpg", "dimas8.jpg", "dimas9.jpg", "dimas10.jpg",
+      "dimas11.jpg", "dimas12.jpg", "dimas13.jpg", "dimas14.jpg", "dimas15.jpeg",
+      "dimas16.jpeg", "dimas17.jpeg", "dimas18.jpeg", "dimas19.jpeg"
+    ];
+
+    // =========================================================================
+    // 2. LIVE UPTIME COUNTERS (DUNIA & BERSAMA KAMU)
+    // =========================================================================
+    const birthDate = new Date("2004-12-24T00:00:00");
+    const duoStartDate = new Date("2025-01-15T00:00:00");
+
+    function updateDualTimers() {
+      const now = new Date();
+
+      const diffWorld = Math.max(0, now - birthDate);
+      document.getElementById('w-days').textContent = Math.floor(diffWorld / (1000 * 60 * 60 * 24));
+      document.getElementById('w-hours').textContent = String(Math.floor((diffWorld / (1000 * 60 * 60)) % 24)).padStart(2, '0');
+      document.getElementById('w-mins').textContent = String(Math.floor((diffWorld / 1000 / 60) % 60)).padStart(2, '0');
+      document.getElementById('w-secs').textContent = String(Math.floor((diffWorld / 1000) % 60)).padStart(2, '0');
+
+      const diffDuo = Math.max(0, now - duoStartDate);
+      document.getElementById('d-days').textContent = Math.floor(diffDuo / (1000 * 60 * 60 * 24));
+      document.getElementById('d-hours').textContent = String(Math.floor((diffDuo / (1000 * 60 * 60)) % 24)).padStart(2, '0');
+      document.getElementById('d-mins').textContent = String(Math.floor((diffDuo / 1000 / 60) % 60)).padStart(2, '0');
+      document.getElementById('d-secs').textContent = String(Math.floor((diffDuo / 1000) % 60)).padStart(2, '0');
+    }
+    setInterval(updateDualTimers, 1000);
+    updateDualTimers();
+
+    // =========================================================================
+    // 3. MINI-GAME CHROME DINO RUNNER: DIMAS LARI NYAMPERIN KAMU!
+    // =========================================================================
+    const dinoCanvas = document.getElementById('dino-canvas');
+    const dCtx = dinoCanvas.getContext('2d');
+    const dinoBtn = document.getElementById('dino-action-btn');
+    const dinoWinPopup = document.getElementById('dino-win-popup');
+
+    const dimasRunnerImg = new Image();
+    dimasRunnerImg.src = "dimasganteng.jpg";
+    let dimasImgReady = false;
+    dimasRunnerImg.onload = () => { dimasImgReady = true; };
+
+    const gfFinishImg = new Image();
+    gfFinishImg.src = "nadya.jpg";
+    let gfImgReady = false;
+    gfFinishImg.onload = () => { gfImgReady = true; };
+
+    let dinoState = 'IDLE'; // IDLE, RUNNING, GAMEOVER, WIN
+    let dinoAnimId;
+    const groundY = 190;
+    const totalObstaclesToWin = 8;
+
+    let player = {
+      x: 65,
+      y: groundY - 46,
+      w: 46,
+      h: 46,
+      vy: 0,
+      gravity: 0.68,
+      jumpPower: -12.6,
+      grounded: true
+    };
+
+    let obstacles = [];
+    let obstaclesCleared = 0;
+    let obstaclesSpawned = 0;
+    let spawnCooldown = 0;
+    let roadOffset = 0;
+    let finishLine = null;
+
+    const obstacleTypes = [
+      { emoji: "📍", label: "1000 KM", w: 34, h: 36 },
+      { emoji: "📵", label: "NO SIGNAL", w: 34, h: 36 },
+      { emoji: "💣", label: "SPIKE", w: 34, h: 36 },
+      { emoji: "📚", label: "TUGAS", w: 34, h: 36 }
+    ];
+
+    function resetDinoGame() {
+      dinoWinPopup.style.display = 'none';
+      player.y = groundY - player.h;
+      player.vy = 0;
+      player.grounded = true;
+      obstacles = [];
+      obstaclesCleared = 0;
+      obstaclesSpawned = 0;
+      spawnCooldown = 45;
+      finishLine = null;
+      document.getElementById('dino-progress-text').textContent = `0/${totalObstaclesToWin}`;
+      dinoState = 'RUNNING';
+      dinoBtn.textContent = '[ ⬆️ LOMPAT ]';
+      playTone(620, 'triangle', 0.12);
+      cancelAnimationFrame(dinoAnimId);
+      loopDinoGame();
+    }
+
+    function jumpDino() {
+      if (dinoState === 'RUNNING' && player.grounded) {
+        player.vy = player.jumpPower;
+        player.grounded = false;
+        playTone(540, 'sine', 0.1, 0, 0.06);
+      }
+    }
+
+    function handleDinoAction() {
+      if (dinoState === 'IDLE' || dinoState === 'GAMEOVER' || dinoState === 'WIN') {
+        resetDinoGame();
+      } else {
+        jumpDino();
+      }
+    }
+
+    dinoCanvas.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      handleDinoAction();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' || e.code === 'ArrowUp') {
+        if (document.getElementById('main-content').style.display === 'block') {
+          if (dinoState === 'RUNNING') {
+            e.preventDefault();
+            jumpDino();
+          }
+        }
+      }
+    });
+
+    function drawDinoScene() {
+      const W = dinoCanvas.width;
+      const H = dinoCanvas.height;
+      dCtx.clearRect(0, 0, W, H);
+
+      // Langit & bintang kecil
+      dCtx.fillStyle = "rgba(56, 189, 248, 0.35)";
+      for (let s = 0; s < 14; s++) {
+        const sx = ((s * 97 - roadOffset * 0.25) % W + W) % W;
+        const sy = 22 + (s * 29) % 85;
+        dCtx.fillRect(sx, sy, 2, 2);
+      }
+
+      // Garis jalan cyber
+      dCtx.strokeStyle = "#38bdf8";
+      dCtx.lineWidth = 3;
+      dCtx.beginPath();
+      dCtx.moveTo(0, groundY);
+      dCtx.lineTo(W, groundY);
+      dCtx.stroke();
+
+      // Marka jalan bergerak
+      dCtx.fillStyle = "rgba(56, 189, 248, 0.45)";
+      for (let x = - (roadOffset % 45); x < W; x += 45) {
+        dCtx.fillRect(x, groundY + 10, 22, 3);
+      }
+
+      // Gambar Garis Finish & Avatar Kamu kalau sudah muncul
+      if (finishLine) {
+        dCtx.fillStyle = "#fbbf24";
+        dCtx.fillRect(finishLine.x, groundY - 95, 4, 95);
+        dCtx.fillStyle = "#ff4655";
+        dCtx.fillRect(finishLine.x + 4, groundY - 95, 78, 22);
+        dCtx.fillStyle = "#fff";
+        dCtx.font = "bold 10px 'Plus Jakarta Sans', sans-serif";
+        dCtx.fillText("FINISH ❤️", finishLine.x + 12, groundY - 80);
+
+        const gfX = finishLine.x + 28;
+        const gfY = groundY - 54;
+        dCtx.save();
+        dCtx.beginPath();
+        dCtx.arc(gfX + 25, gfY + 25, 25, 0, Math.PI * 2);
+        dCtx.closePath();
+        dCtx.lineWidth = 3;
+        dCtx.strokeStyle = "#f472b6";
+        dCtx.stroke();
+        dCtx.clip();
+
+        if (gfImgReady) {
+          dCtx.drawImage(gfFinishImg, gfX, gfY, 50, 50);
+        } else {
+          dCtx.fillStyle = "#1e293b";
+          dCtx.fillRect(gfX, gfY, 50, 50);
+          dCtx.font = "30px sans-serif";
+          dCtx.fillText("👩🏻", gfX + 10, gfY + 36);
+        }
+        dCtx.restore();
+
+        dCtx.fillStyle = "#f472b6";
+        dCtx.font = "bold 11px 'Plus Jakarta Sans', sans-serif";
+        dCtx.fillText("Sini Dimas! ❤️", gfX - 8, gfY - 10);
+      }
+
+      // Gambar Rintangan
+      obstacles.forEach(obs => {
+        dCtx.font = "30px sans-serif";
+        dCtx.fillText(obs.emoji, obs.x, groundY - 6);
+        dCtx.fillStyle = "#94a3b8";
+        dCtx.font = "bold 9px 'Plus Jakarta Sans', sans-serif";
+        dCtx.fillText(obs.label, obs.x - 4, groundY + 26);
+      });
+
+      // Gambar Karakter Dimas
+      const bounce = (dinoState === 'RUNNING' && player.grounded) ? Math.sin(roadOffset * 0.25) * 3 : 0;
+      const px = player.x;
+      const py = player.y + bounce;
+
+      dCtx.save();
+      dCtx.beginPath();
+      dCtx.arc(px + player.w / 2, py + player.h / 2, player.w / 2, 0, Math.PI * 2);
+      dCtx.closePath();
+      dCtx.lineWidth = 3;
+      dCtx.strokeStyle = "#fbbf24";
+      dCtx.stroke();
+      dCtx.clip();
+
+      if (dimasImgReady) {
+        dCtx.drawImage(dimasRunnerImg, px, py, player.w, player.h);
+      } else {
+        dCtx.fillStyle = "#38bdf8";
+        dCtx.fillRect(px, py, player.w, player.h);
+        dCtx.font = "28px sans-serif";
+        dCtx.fillText("🧑🏻", px + 8, py + 34);
+      }
+      dCtx.restore();
+
+      dCtx.fillStyle = "#fbbf24";
+      dCtx.font = "bold 10px 'Plus Jakarta Sans', sans-serif";
+      dCtx.fillText("Dimas", px + 7, py - 7);
+
+      // Overlay Status IDLE / GAMEOVER (WIN sekarang pakai pop-up foto berdua di HTML!)
+      if (dinoState === 'IDLE') {
+        dCtx.fillStyle = "rgba(6, 9, 19, 0.72)";
+        dCtx.fillRect(0, 0, W, H);
+        dCtx.fillStyle = "#38bdf8";
+        dCtx.font = "13px 'Press Start 2P', cursive";
+        dCtx.textAlign = "center";
+        dCtx.fillText("MISI: LARI NYAMPERIN AKU!", W / 2, 100);
+        dCtx.fillStyle = "#f8fafc";
+        dCtx.font = "13px 'Plus Jakarta Sans', sans-serif";
+        dCtx.fillText("Klik layar ini atau tekan [ MULAI LARI ] untuk mulai", W / 2, 132);
+        dCtx.textAlign = "left";
+      } else if (dinoState === 'GAMEOVER') {
+        dCtx.fillStyle = "rgba(6, 9, 19, 0.8)";
+        dCtx.fillRect(0, 0, W, H);
+        dCtx.fillStyle = "#ff4655";
+        dCtx.font = "14px 'Press Start 2P', cursive";
+        dCtx.textAlign = "center";
+        dCtx.fillText("YAH NABRAK RINTANGAN!", W / 2, 98);
+        dCtx.fillStyle = "#fbbf24";
+        dCtx.font = "13px 'Plus Jakarta Sans', sans-serif";
+        dCtx.fillText("Aku masih nunggu di garis finish nih, klik buat coba lagi!", W / 2, 130);
+        dCtx.textAlign = "left";
+      }
+    }
+
+    function loopDinoGame() {
+      if (dinoState !== 'RUNNING') {
+        drawDinoScene();
+        return;
+      }
+
+      const speed = 5.4;
+      roadOffset += speed;
+
+      player.y += player.vy;
+      if (player.y + player.h < groundY) {
+        player.vy += player.gravity;
+        player.grounded = false;
+      } else {
+        player.y = groundY - player.h;
+        player.vy = 0;
+        player.grounded = true;
+      }
+
+      if (obstaclesSpawned < totalObstaclesToWin) {
+        spawnCooldown--;
+        if (spawnCooldown <= 0) {
+          const type = obstacleTypes[obstaclesSpawned % obstacleTypes.length];
+          obstacles.push({
+            x: dinoCanvas.width + 20,
+            y: groundY - type.h,
+            w: type.w,
+            h: type.h,
+            emoji: type.emoji,
+            label: type.label,
+            passed: false
+          });
+          obstaclesSpawned++;
+          spawnCooldown = 78 + Math.floor(Math.random() * 35);
+        }
+      } else if (obstacles.length === 0 && !finishLine) {
+        finishLine = { x: dinoCanvas.width + 40 };
+      }
+
+      for (let i = obstacles.length - 1; i >= 0; i--) {
+        const obs = obstacles[i];
+        obs.x -= speed;
+
+        const hitX = player.x + 10 < obs.x + obs.w - 6 && player.x + player.w - 10 > obs.x + 6;
+        const hitY = player.y + player.h - 8 > obs.y + 8;
+
+        if (hitX && hitY) {
+          dinoState = 'GAMEOVER';
+          dinoBtn.textContent = '[ 🔄 COBA LAGI ]';
+          playTone(170, 'sawtooth', 0.25);
+          drawDinoScene();
+          return;
+        }
+
+        if (!obs.passed && obs.x + obs.w < player.x) {
+          obs.passed = true;
+          obstaclesCleared++;
+          document.getElementById('dino-progress-text').textContent = `${obstaclesCleared}/${totalObstaclesToWin}`;
+          playTone(760, 'sine', 0.06, 0, 0.04);
+        }
+
+        if (obs.x + obs.w < -30) {
+          obstacles.splice(i, 1);
+        }
+      }
+
+      if (finishLine) {
+        finishLine.x -= speed;
+        if (finishLine.x <= player.x + player.w + 18) {
+          dinoState = 'WIN';
+          dinoBtn.textContent = '[ 🔄 MAIN LAGI ]';
+          playLevelUpMelody();
+          drawDinoScene();
+
+          // Tampilkan pop-up foto kalian berdua di tengah game!
+          dinoWinPopup.style.display = 'flex';
+
+          confetti({
+            particleCount: 120,
+            spread: 90,
+            origin: { y: 0.65 },
+            colors: ['#f472b6', '#fbbf24', '#38bdf8', '#ff4655']
+          });
+          return;
+        }
+      }
+
+      drawDinoScene();
+      dinoAnimId = requestAnimationFrame(loopDinoGame);
+    }
+
+    drawDinoScene();
+
+    // =========================================================================
+    // 4. NIGHT MARKET GACHA & SPIKE DEFUSE OPS
+    // =========================================================================
+    const gachaRewards = [
+      { icon: "🎯", title: "BUFF: RADIANT AIM +999", desc: "Auto bertambah rasa cinta dan sayang meskipun kita jauh!" },
+      { icon: "🍜", title: "VOUCHER: BEBAS PILIH MAKAN", desc: "Berlaku pas kita ketemu nanti, aku yang traktir!" },
+      { icon: "👑", title: "SKIN: MYTHIC BOYFRIEND", desc: "Edisi terbatas Lv. 22 — Sabar, perhatian & selalu bisa diandalkan." },
+      { icon: "💨", title: "ITEM: CHILL COOLDOWN", desc: "Anti badmood kalo ketemu orang yang nyebelin & beban." },
+      { icon: "❤️", title: "JACKPOT: INFINITE LOVE", desc: "Sayang tanpa batas sejak 15 Januari 2025!" }
+    ];
+    let isSpinning = false;
+
+    function spinGacha() {
+      if (isSpinning) return;
+      isSpinning = true;
+      const btn = document.getElementById('gacha-btn');
+      const iconEl = document.getElementById('gacha-icon');
+      const titleEl = document.getElementById('gacha-title');
+      const descEl = document.getElementById('gacha-desc');
+
+      btn.disabled = true;
+      titleEl.textContent = "Rolling...";
+      descEl.textContent = "Membuka Night Market Crate...";
+
+      let ticks = 0;
+      const rollTimer = setInterval(() => {
+        const rand = gachaRewards[ticks % gachaRewards.length];
+        iconEl.textContent = rand.icon;
+        iconEl.style.transform = ticks % 2 === 0 ? "scale(1.25) rotate(-8deg)" : "scale(1.25) rotate(8deg)";
+        playTone(400 + (ticks * 35), 'square', 0.05, 0, 0.04);
+        ticks++;
+
+        if (ticks > 16) {
+          clearInterval(rollTimer);
+          const win = gachaRewards[Math.floor(Math.random() * gachaRewards.length)];
+          iconEl.textContent = win.icon;
+          iconEl.style.transform = "scale(1.15) rotate(0deg)";
+          titleEl.textContent = win.title;
+          descEl.textContent = win.desc;
+
+          playLevelUpMelody();
+          confetti({ particleCount: 55, spread: 65, origin: { y: 0.65 } });
+          btn.disabled = false;
+          btn.textContent = "[ 🎲 SPIN LAGI ]";
+          isSpinning = false;
+        }
+      }, 75);
+    }
+
+    let defuseTaps = 0;
+    let spikeDefused = false;
+
+    function tapDefuseSpike() {
+      const box = document.getElementById('spike-box');
+      const btn = document.getElementById('spike-btn');
+      const bar = document.getElementById('spike-progress');
+      const status = document.getElementById('spike-status');
+      const icon = document.getElementById('spike-icon');
+
+      if (spikeDefused) {
+        defuseTaps = 0;
+        spikeDefused = false;
+        bar.style.width = '0%';
+        icon.textContent = '🧨';
+        status.textContent = 'Spike Terpasang!';
+        status.style.color = '#f8fafc';
+        btn.textContent = '[ ⚡ TAP DEFUSE (0/10) ]';
+        box.classList.remove('danger-blink');
+        return;
+      }
+
+      defuseTaps++;
+      box.classList.add('danger-blink');
+      const pct = Math.min(100, defuseTaps * 10);
+      bar.style.width = pct + '%';
+      playTone(650 + defuseTaps * 65, 'sawtooth', 0.08, 0, 0.06);
+
+      if (defuseTaps < 10) {
+        status.textContent = `Defusing... ${pct}%`;
+        btn.textContent = `[ ⚡ TAP DEFUSE (${defuseTaps}/10) ]`;
+      } else {
+        spikeDefused = true;
+        box.classList.remove('danger-blink');
+        icon.textContent = '🛡️✨';
+        status.textContent = 'SPIKE DEFUSED! CLUTCH!';
+        status.style.color = '#4ade80';
+        btn.textContent = '[ 🔄 PASANG SPIKE LAGI ]';
+        playLevelUpMelody();
+        confetti({
+          particleCount: 90,
+          spread: 85,
+          origin: { y: 0.65 },
+          colors: ['#38bdf8', '#4ade80', '#fbbf24']
+        });
+      }
+    }
+
+    // =========================================================================
+    // 5. DATA DUO QUIZ & UCAPAN
+    // =========================================================================
+    const quizData = [
+      {
+        q: "Round 1: Tanggal berapa kita resmi mulai duo bareng?",
+        taunt: "\"Cek memori dulu, jangan sampai salah defuse!\"",
+        options: ["15 Januari 2024", "15 Januari 2025 ❤️", "24 Desember 2025"],
+        answer: 1
+      },
+      {
+        q: "Round 2: Kalau lagi ketemu, siapa yang paling rewel dan nyebelin?",
+        taunt: "\"Nice shot! Lanjut ke round berikutnya!\"",
+        options: ["Dimas Efendi kekasih nanat ", "Nda", "UNTAN"],
+        answer: 0
+      },
+      {
+        q: "Final Round: Siapa MVP & orang yang paling sayang sama Dimas di ulang tahun ke-22 ini?",
+        taunt: "\"Spike tinggal sedikit lagi! Kunci kemenanganmu!\"",
+        options: ["Riot Games", "NANAT❤️", "STMIK"],
+        answer: 1
+      }
+    ];
+
+    const birthdayMessage = `Selamat ulang tahun yang ke-22, Dimas Efendi Sayangku Cintaku Kekasihku! 🎉
+
+Dari tanggal 24 Desember 2004 sampai hari ini, dan sejak 15 Januari 2025 kita jalan bareng, terima kasih udah jadi pasangan terbaik yang selalu sabar, dan bisa diandalkan kapanpun dan di manapun. Semoga kita selalu bareng ya sayangku.
+
+Walaupun di ulang tahun kamu kita lagi berjauhan, semoga hari kamu tetap menyenangkan ya sayang. Di level 22 ini, semoga semua rencana kamu lancar, selalu ingat aku, sehat terus, rezekinya makin luas, dan semua target yang kamu kejar tercapai. Aku selalu dukung kamu, dan aku sayang banget sama kamu. Semoga kita bisa ketemu lagi secepatnya ya sayangku. Aku dah rindu rindu cintaku humphhhhh!!!!!!
+
+Happy Level 22, Sayang. Sampai ketemu di waktu luang berikutnya! Cepet pulang ya aku kangen:((❤️`;
+
+    // =========================================================================
+    // 6. BGM ENGINE: 2 PILIHAN LAGU GAMER (HYPE & CHILL)
+    // =========================================================================
+    let soundEnabled = true;
+    let bgmTrack = 1;
+    let bgmTimer = null;
+    let beatStep = 0;
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    function playTone(freq, type = 'sine', duration = 0.12, delay = 0, vol = 0.08) {
+      if (!soundEnabled) return;
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+      gain.gain.setValueAtTime(vol, audioCtx.currentTime + delay);
+      gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + delay + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(audioCtx.currentTime + delay);
+      osc.stop(audioCtx.currentTime + delay + duration);
+    }
+
+    function playKick(time) {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(140, time);
+      osc.frequency.exponentialRampToValueAtTime(38, time + 0.14);
+      gain.gain.setValueAtTime(0.14, time);
+      gain.gain.exponentialRampToValueAtTime(0.001, time + 0.16);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(time);
+      osc.stop(time + 0.17);
+    }
+
+    function playHiHat(time, open = false) {
+      const bufferSize = audioCtx.sampleRate * (open ? 0.12 : 0.04);
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buffer;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'highpass';
+      filter.frequency.setValueAtTime(7500, time);
+
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(open ? 0.035 : 0.02, time);
+      gain.gain.exponentialRampToValueAtTime(0.0008, time + (open ? 0.11 : 0.035));
+
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+      noise.start(time);
+    }
+
+    function startGamerBGM() {
+      stopGamerBGM();
+      if (bgmTrack === 0) return;
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      beatStep = 0;
+
+      if (bgmTrack === 1) {
+        const bassNotes = [73.42, 73.42, 87.31, 73.42, 65.41, 65.41, 82.41, 98.00];
+        const leadNotes = [587.33, 0, 659.25, 698.46, 587.33, 523.25, 440.00, 523.25,
+                           587.33, 0, 880.00, 783.99, 698.46, 659.25, 523.25, 440.00];
+
+        bgmTimer = setInterval(() => {
+          const now = audioCtx.currentTime;
+          const step16 = beatStep % 16;
+
+          if (step16 % 4 === 0 || step16 === 14) playKick(now);
+          if (step16 % 2 === 1) playHiHat(now, step16 % 4 === 3);
+
+          if (step16 % 2 === 0) {
+            const bFreq = bassNotes[(step16 / 2) % bassNotes.length];
+            const osc = audioCtx.createOscillator();
+            const filter = audioCtx.createBiquadFilter();
+            const gain = audioCtx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(bFreq, now);
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(420, now);
+            gain.gain.setValueAtTime(0.055, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.23);
+          }
+
+          const lFreq = leadNotes[step16];
+          if (lFreq > 0) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(lFreq, now);
+            gain.gain.setValueAtTime(0.032, now);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.2);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.21);
+          }
+
+          beatStep++;
+        }, 145);
+      } else if (bgmTrack === 2) {
+        const chords = [
+          [146.83, 220.00, 261.63, 329.63],
+          [116.54, 174.61, 220.00, 293.66],
+          [98.00, 146.83, 196.00, 261.63],
+          [110.00, 164.81, 220.00, 261.63]
+        ];
+        const playChillBar = () => {
+          const chord = chords[beatStep % chords.length];
+          chord.forEach(freq => {
+            const osc = audioCtx.createOscillator();
+            const filter = audioCtx.createBiquadFilter();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(520, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+            gain.gain.linearRampToValueAtTime(0.03, audioCtx.currentTime + 0.4);
+            gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + 2.6);
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 2.7);
+          });
+          beatStep++;
+        };
+        playChillBar();
+        bgmTimer = setInterval(playChillBar, 2700);
+      }
+    }
+
+    function stopGamerBGM() {
+      clearInterval(bgmTimer);
+      bgmTimer = null;
+    }
+
+    function cycleBGMTrack() {
+      bgmTrack = (bgmTrack + 1) % 3;
+      const btn = document.getElementById('bgm-btn');
+      if (bgmTrack === 1) {
+        btn.textContent = '🎵 BGM: HYPE';
+        btn.classList.add('bgm-active');
+        startGamerBGM();
+      } else if (bgmTrack === 2) {
+        btn.textContent = '🎧 BGM: CHILL';
+        btn.classList.add('bgm-active');
+        startGamerBGM();
+      } else {
+        btn.textContent = '🔇 BGM: OFF';
+        btn.classList.remove('bgm-active');
+        stopGamerBGM();
+      }
+    }
+
+    function playLevelUpMelody() {
+      const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51];
+      notes.forEach((n, i) => playTone(n, 'triangle', 0.15, i * 0.08, 0.07));
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-btn').textContent = soundEnabled ? '🔊 SFX' : '🔇 SFX';
+    }
+
+    function triggerPartyBurst() {
+      playLevelUpMelody();
+      confetti({
+        particleCount: 130,
+        spread: 115,
+        origin: { y: 0.6 },
+        colors: ['#38bdf8', '#fbbf24', '#ff4655', '#4ade80', '#a855f7']
+      });
+    }
+
+    // =========================================================================
+    // START GAME
+    // =========================================================================
+    let currentQuiz = 0;
+
+    function startGame() {
+      startGamerBGM();
+      playLevelUpMelody();
+      confetti({ particleCount: 150, spread: 95, origin: { y: 0.6 } });
+
+      document.getElementById('start-screen').style.display = 'none';
+      document.getElementById('main-content').style.display = 'block';
+
+      setTimeout(() => {
+        document.querySelectorAll('.progress-fill').forEach(bar => {
+          bar.style.width = bar.getAttribute('data-width');
+        });
+      }, 200);
+
+      drawDinoScene();
+      loadQuiz();
+      typeWriter(birthdayMessage, 'typewriter-text', 26);
+    }
+
+    // =========================================================================
+    // SEBAR 19 FOTO KENANGAN
+    // =========================================================================
+    function explodeMemories() {
+      playLevelUpMelody();
+
+      const layer = document.getElementById('photo-burst-layer');
+      const controls = document.getElementById('burst-controls');
+      layer.innerHTML = '';
+      controls.style.display = 'flex';
+
+      const wave = document.createElement('div');
+      wave.className = 'shockwave-ring';
+      layer.appendChild(wave);
+
+      confetti({ particleCount: 100, angle: 60, spread: 85, origin: { x: 0, y: 0.6 } });
+      confetti({ particleCount: 100, angle: 120, spread: 85, origin: { x: 1, y: 0.6 } });
+      confetti({ particleCount: 110, spread: 120, origin: { x: 0.5, y: 0.5 } });
+
+      const screenW = window.innerWidth;
+      const screenH = window.innerHeight;
+      const isMobile = screenW < 640;
+      const cardSize = isMobile ? 128 : 172;
+
+      memoryPhotos.forEach((src, i) => {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'burst-photo-wrapper';
+        wrapper.style.width = cardSize + 'px';
+        wrapper.style.height = cardSize + 'px';
+        wrapper.style.left = (screenW / 2 - cardSize / 2) + 'px';
+        wrapper.style.top = (screenH / 2 - cardSize / 2) + 'px';
+        wrapper.style.zIndex = 1000 + i;
+
+        const maxOffsetX = (screenW / 2) - (cardSize * 0.55);
+        const maxOffsetY = (screenH / 2) - (cardSize * 0.65);
+
+        const tx = (Math.random() * 2 - 1) * maxOffsetX;
+        const ty = (Math.random() * 2 - 1) * maxOffsetY;
+        const rot = (Math.random() * 44 - 22).toFixed(1) + 'deg';
+        const floatDur = (2.1 + Math.random() * 1.8).toFixed(2) + 's';
+
+        wrapper.style.setProperty('--tx', `${tx}px`);
+        wrapper.style.setProperty('--ty', `${ty}px`);
+        wrapper.style.setProperty('--rot', rot);
+        wrapper.style.transform = 'translate(0px, 0px) scale(0.1)';
+        wrapper.style.opacity = '0';
+
+        const card = document.createElement('div');
+        card.className = 'burst-photo-card';
+        card.style.setProperty('--rot', rot);
+        card.style.setProperty('--float-dur', floatDur);
+        card.innerHTML = `<img src="${src}" alt="Memory ${i + 1}" onerror="this.src='dimas.jpeg'">`;
+
+        wrapper.appendChild(card);
+
+        wrapper.onclick = () => {
+          playTone(820, 'triangle', 0.14);
+          document.getElementById('zoomed-img').src = card.querySelector('img').src;
+          document.getElementById('photo-zoom-modal').style.display = 'flex';
+        };
+
+        layer.appendChild(wrapper);
+
+        setTimeout(() => {
+          wrapper.style.opacity = '1';
+          wrapper.style.transform = `translate(${tx}px, ${ty}px) scale(1)`;
+        }, 25 + i * 38);
+      });
+    }
+
+    function clearPhotos() {
+      playTone(320, 'sine', 0.1);
+      document.getElementById('photo-burst-layer').innerHTML = '';
+      document.getElementById('burst-controls').style.display = 'none';
+    }
+
+    // =========================================================================
+    // BOSS BATTLE DUO QUIZ
+    // =========================================================================
+    function loadQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (currentQuiz >= quizData.length) {
+        container.innerHTML = `
+          <div style="text-align:center; padding: 20px; background: rgba(74, 222, 128, 0.12); border: 2px solid var(--accent-green); border-radius: 14px;">
+            <div style="font-size: 2.8rem; margin-bottom: 8px;">🏆🔥</div>
+            <p class="pixel-font" style="color: var(--accent-green); font-size: 0.85rem; margin-bottom: 10px;">CLUTCH VICTORY!</p>
+            <p style="font-size: 0.92rem; margin-bottom: 16px;">Match selesai! Dimas resmi jadi MVP Level 22! ❤️</p>
+            <button class="btn-explode-photos pixel-font" style="margin-top:0;" onclick="explodeMemories()">📸 RAYAKAN DENGAN FOTO KENANGAN</button>
+          </div>
+        `;
+        playLevelUpMelody();
+        confetti({ particleCount: 110, spread: 80, origin: { y: 0.7 } });
+        return;
+      }
+
+      const data = quizData[currentQuiz];
+      const remainingHp = (quizData.length - currentQuiz) * 100;
+      const hpPercent = (remainingHp / 300) * 100;
+
+      document.getElementById('boss-hp-text').textContent = remainingHp;
+      document.getElementById('boss-hp-bar').style.width = hpPercent + '%';
+      document.getElementById('boss-taunt').textContent = data.taunt;
+      document.getElementById('quiz-q').textContent = data.q;
+
+      const optsDiv = document.getElementById('quiz-opts');
+      optsDiv.innerHTML = '';
+      document.getElementById('quiz-fb').textContent = '';
+
+      const badges = ['🎯', '⚡', '🔥'];
+      data.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-btn';
+        btn.innerHTML = `<span>${badges[idx]}</span> <span>${opt}</span>`;
+        btn.onclick = () => checkAnswer(idx);
+        optsDiv.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(selected) {
+      const fb = document.getElementById('quiz-fb');
+      const bossBox = document.getElementById('boss-box');
+      const bossEmoji = document.getElementById('boss-emoji');
+
+      if (selected === quizData[currentQuiz].answer) {
+        playTone(784, 'triangle', 0.16);
+        bossBox.classList.remove('shake');
+        void bossBox.offsetWidth;
+        bossBox.classList.add('shake');
+        bossEmoji.textContent = '💥';
+
+        fb.style.color = 'var(--accent-green)';
+        fb.textContent = '🎯 HEADSHOT! -100 HP!';
+        confetti({ particleCount: 40, spread: 55, origin: { y: 0.7 } });
+
+        setTimeout(() => {
+          bossEmoji.textContent = '👾';
+          currentQuiz++;
+          loadQuiz();
+        }, 850);
+      } else {
+        playTone(180, 'sawtooth', 0.22);
+        fb.style.color = 'var(--accent-val)';
+        fb.textContent = '❌ Meleset! Coba pilih jawaban yang lain!';
+      }
+    }
+
+    function typeWriter(text, elementId, speed) {
+      let i = 0;
+      const el = document.getElementById(elementId);
+      el.textContent = '';
+      function type() {
+        if (i < text.length) {
+          el.textContent += text.charAt(i);
+          i++;
+          setTimeout(type, speed);
+        }
+      }
+      type();
+    }
+
+    // =========================================================================
+    // JEJAK PERCIKAN SAAT KURSOR BERGERAK / KLIK
+    // =========================================================================
+    let lastSpark = 0;
+    document.addEventListener('mousemove', (e) => {
+      const now = Date.now();
+      if (now - lastSpark < 65) return;
+      lastSpark = now;
+      createSpark(e.clientX, e.clientY);
+    });
+
+    document.addEventListener('click', (e) => {
+      for (let i = 0; i < 5; i++) {
+        createSpark(
+          e.clientX + (Math.random() * 28 - 14),
+          e.clientY + (Math.random() * 28 - 14)
+        );
+      }
+    });
+
+    function createSpark(x, y) {
+      const spark = document.createElement('div');
+      spark.className = 'cursor-spark';
+      const symbols = ['✨', '✦', '❤️', '⭐'];
+      spark.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      spark.style.left = x + 'px';
+      spark.style.top = y + 'px';
+      spark.style.color = ['#38bdf8', '#fbbf24', '#ff4655'][Math.floor(Math.random() * 3)];
+      document.body.appendChild(spark);
+      setTimeout(() => spark.remove(), 800);
+    }
+
+    // =========================================================================
+    // EFEK BINTANG BERKEDIP DI LATAR BELAKANG
+    // =========================================================================
+    const canvas = document.getElementById('bg-particles');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const colors = ['#38bdf8', '#fbbf24', '#ff4655', '#a855f7', '#4ade80'];
+    for (let i = 0; i < 95; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.8 + 0.9,
+        dx: (Math.random() - 0.5) * 0.8,
+        dy: (Math.random() - 0.5) * 0.8,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        alpha: Math.random() * 0.85 + 0.15,
+        pulseSpeed: Math.random() * 0.03 + 0.01
+      });
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.alpha += p.pulseSpeed;
+        if (p.alpha > 0.95 || p.alpha < 0.2) p.pulseSpeed *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = p.alpha;
+        ctx.fill();
+
+        p.x += p.dx;
+        p.y += p.dy;
+
+        if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+      });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+  </script>
+</body>
+</html>
