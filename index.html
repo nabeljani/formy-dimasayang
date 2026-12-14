@@ -718,7 +718,7 @@
     }
 
     /* =========================================================
-       19 FOTO BERHAMBURAN BESAR, HEBOH, TEBAL & BERGERAK
+       12 FOTO BERHAMBURAN BESAR, HEBOH, TEBAL & BERGERAK (GPU OPTIMIZED)
        ========================================================= */
     #photo-burst-layer {
       position: fixed;
@@ -736,35 +736,36 @@
       height: 40px;
       border-radius: 50%;
       border: 8px solid var(--accent-val);
-      box-shadow: 0 0 50px var(--accent-cyan), inset 0 0 35px var(--accent-gold);
+      box-shadow: 0 0 36px var(--accent-cyan), inset 0 0 24px var(--accent-gold);
       transform: translate(-50%, -50%);
       pointer-events: none;
       z-index: 998;
-      animation: shockwaveExpand 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: shockwaveExpand 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     .burst-photo-wrapper {
       position: absolute;
       pointer-events: auto;
       cursor: pointer;
-      transition: transform 0.85s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease;
+      will-change: transform, opacity;
+      transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.35s ease;
     }
 
     .burst-photo-card {
       width: 100%;
       height: 100%;
-      padding: 6px;
+      padding: 5px;
       border-radius: 18px;
       background: linear-gradient(135deg, #fbbf24, #ff4655, #38bdf8, #a855f7, #4ade80);
       background-size: 300% 300%;
       box-shadow: 
-        0 18px 40px rgba(0, 0, 0, 0.88),
-        0 0 28px rgba(255, 70, 85, 0.85),
-        0 0 48px rgba(56, 189, 248, 0.7);
+        0 12px 26px rgba(0, 0, 0, 0.82),
+        0 0 20px rgba(255, 70, 85, 0.65);
       overflow: hidden;
       position: relative;
+      will-change: transform;
       animation: 
-        rainbowBorder 2.5s linear infinite,
+        rainbowBorder 3s linear infinite,
         continuousFloat var(--float-dur, 3s) ease-in-out infinite alternate;
     }
 
@@ -775,9 +776,9 @@
       left: -130%;
       width: 75%;
       height: 100%;
-      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.88), transparent);
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.82), transparent);
       transform: skewX(-25deg);
-      animation: photoShimmer 2.3s infinite;
+      animation: photoShimmer 2.6s infinite;
     }
 
     .burst-photo-card img {
@@ -790,14 +791,14 @@
 
     .burst-photo-wrapper:hover {
       z-index: 1250 !important;
-      transform: translate(var(--tx), var(--ty)) scale(1.32) rotate(0deg) !important;
+      transform: translate3d(var(--tx), var(--ty), 0) scale(1.28) rotate(0deg) !important;
     }
 
     #photo-zoom-modal {
       position: fixed;
       inset: 0;
       background: rgba(5, 8, 17, 0.92);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(8px);
       z-index: 2000;
       display: none;
       align-items: center;
@@ -811,7 +812,7 @@
       max-height: 85vh;
       border-radius: 20px;
       border: 4px solid var(--accent-gold);
-      box-shadow: 0 0 55px rgba(251, 191, 36, 0.8);
+      box-shadow: 0 0 45px rgba(251, 191, 36, 0.75);
       animation: zoomIn 0.25s ease;
     }
 
@@ -881,13 +882,13 @@
     }
 
     @keyframes continuousFloat {
-      0% { transform: translateY(-11px) rotate(calc(var(--rot) - 6deg)) scale(0.97); }
-      100% { transform: translateY(11px) rotate(calc(var(--rot) + 6deg)) scale(1.04); }
+      0% { transform: translate3d(0, -9px, 0) rotate(calc(var(--rot) - 5deg)) scale(0.97); }
+      100% { transform: translate3d(0, 9px, 0) rotate(calc(var(--rot) + 5deg)) scale(1.03); }
     }
 
     @keyframes shockwaveExpand {
-      0% { width: 30px; height: 30px; opacity: 1; border-width: 12px; }
-      100% { width: 150vmax; height: 150vmax; opacity: 0; border-width: 1px; }
+      0% { width: 30px; height: 30px; opacity: 1; border-width: 10px; }
+      100% { width: 140vmax; height: 140vmax; opacity: 0; border-width: 1px; }
     }
 
     @keyframes rainbowBorder {
@@ -951,7 +952,7 @@
     <button class="icon-pill pixel-font" id="sound-btn" onclick="toggleSound()">🔊 SFX</button>
   </div>
 
-  <!-- Layer 19 Foto Berhamburan & Zoom Modal -->
+  <!-- Layer 12 Foto Berhamburan & Zoom Modal -->
   <div id="photo-burst-layer"></div>
   <div id="photo-zoom-modal" onclick="this.style.display='none'">
     <img id="zoomed-img" src="" alt="Preview">
@@ -1138,13 +1139,12 @@
 
   <script>
     // =========================================================================
-    // 1. DAFTAR 19 FOTO KENANGAN
+    // 1. DAFTAR 12 FOTO KENANGAN
     // =========================================================================
     const memoryPhotos = [
-      "dimas1.jpeg", "dimas2.jpeg", "dimas3.jpg", "dimas4.jpg", "dimas5.jpg",
-      "dimas6.jpg", "dimas7.jpg", "dimas8.jpg", "dimas9.jpg", "dimas10.jpg",
-      "dimas11.jpg", "dimas12.jpg", "dimas13.jpg", "dimas14.jpg", "dimas15.jpeg",
-      "dimas16.jpeg", "dimas17.jpeg", "dimas18.jpeg", "dimas19.jpeg"
+      "dimas1.jpeg", "dimas2.jpg", "dimas3.jpg", "dimas4.jpeg",
+      "dimas5.jpg", "dimas6.jpg", "dimas7.jpg", "dimas8.jpg",
+      "dimas9.jpeg", "dimas10.jpg", "dimas11.jpg", "dimas12.jpg"
     ];
 
     // =========================================================================
@@ -1274,7 +1274,6 @@
       const H = dinoCanvas.height;
       dCtx.clearRect(0, 0, W, H);
 
-      // Langit & bintang kecil
       dCtx.fillStyle = "rgba(56, 189, 248, 0.35)";
       for (let s = 0; s < 14; s++) {
         const sx = ((s * 97 - roadOffset * 0.25) % W + W) % W;
@@ -1282,7 +1281,6 @@
         dCtx.fillRect(sx, sy, 2, 2);
       }
 
-      // Garis jalan cyber
       dCtx.strokeStyle = "#38bdf8";
       dCtx.lineWidth = 3;
       dCtx.beginPath();
@@ -1290,13 +1288,11 @@
       dCtx.lineTo(W, groundY);
       dCtx.stroke();
 
-      // Marka jalan bergerak
       dCtx.fillStyle = "rgba(56, 189, 248, 0.45)";
       for (let x = - (roadOffset % 45); x < W; x += 45) {
         dCtx.fillRect(x, groundY + 10, 22, 3);
       }
 
-      // Gambar Garis Finish & Avatar Kamu kalau sudah muncul
       if (finishLine) {
         dCtx.fillStyle = "#fbbf24";
         dCtx.fillRect(finishLine.x, groundY - 95, 4, 95);
@@ -1332,7 +1328,6 @@
         dCtx.fillText("Sini Dimas! ❤️", gfX - 8, gfY - 10);
       }
 
-      // Gambar Rintangan
       obstacles.forEach(obs => {
         dCtx.font = "30px sans-serif";
         dCtx.fillText(obs.emoji, obs.x, groundY - 6);
@@ -1341,7 +1336,6 @@
         dCtx.fillText(obs.label, obs.x - 4, groundY + 26);
       });
 
-      // Gambar Karakter Dimas
       const bounce = (dinoState === 'RUNNING' && player.grounded) ? Math.sin(roadOffset * 0.25) * 3 : 0;
       const px = player.x;
       const py = player.y + bounce;
@@ -1369,7 +1363,6 @@
       dCtx.font = "bold 10px 'Plus Jakarta Sans', sans-serif";
       dCtx.fillText("Dimas", px + 7, py - 7);
 
-      // Overlay Status IDLE / GAMEOVER (WIN sekarang pakai pop-up foto berdua di HTML!)
       if (dinoState === 'IDLE') {
         dCtx.fillStyle = "rgba(6, 9, 19, 0.72)";
         dCtx.fillRect(0, 0, W, H);
@@ -1469,11 +1462,10 @@
           playLevelUpMelody();
           drawDinoScene();
 
-          // Tampilkan pop-up foto kalian berdua di tengah game!
           dinoWinPopup.style.display = 'flex';
 
           confetti({
-            particleCount: 120,
+            particleCount: 95,
             spread: 90,
             origin: { y: 0.65 },
             colors: ['#f472b6', '#fbbf24', '#38bdf8', '#ff4655']
@@ -1577,7 +1569,7 @@
         btn.textContent = '[ 🔄 PASANG SPIKE LAGI ]';
         playLevelUpMelody();
         confetti({
-          particleCount: 90,
+          particleCount: 80,
           spread: 85,
           origin: { y: 0.65 },
           colors: ['#38bdf8', '#4ade80', '#fbbf24']
@@ -1800,7 +1792,7 @@ Happy Level 22, Sayang. Sampai ketemu di waktu luang berikutnya! Cepet pulang ya
     function triggerPartyBurst() {
       playLevelUpMelody();
       confetti({
-        particleCount: 130,
+        particleCount: 100,
         spread: 115,
         origin: { y: 0.6 },
         colors: ['#38bdf8', '#fbbf24', '#ff4655', '#4ade80', '#a855f7']
@@ -1815,7 +1807,7 @@ Happy Level 22, Sayang. Sampai ketemu di waktu luang berikutnya! Cepet pulang ya
     function startGame() {
       startGamerBGM();
       playLevelUpMelody();
-      confetti({ particleCount: 150, spread: 95, origin: { y: 0.6 } });
+      confetti({ particleCount: 110, spread: 95, origin: { y: 0.6 } });
 
       document.getElementById('start-screen').style.display = 'none';
       document.getElementById('main-content').style.display = 'block';
@@ -1832,7 +1824,7 @@ Happy Level 22, Sayang. Sampai ketemu di waktu luang berikutnya! Cepet pulang ya
     }
 
     // =========================================================================
-    // SEBAR 19 FOTO KENANGAN
+    // SEBAR 12 FOTO KENANGAN (BERANTAKAN ACAK & TETAP PAKAI SEMUA EFEK)
     // =========================================================================
     function explodeMemories() {
       playLevelUpMelody();
@@ -1845,15 +1837,16 @@ Happy Level 22, Sayang. Sampai ketemu di waktu luang berikutnya! Cepet pulang ya
       const wave = document.createElement('div');
       wave.className = 'shockwave-ring';
       layer.appendChild(wave);
+      setTimeout(() => wave.remove(), 950);
 
-      confetti({ particleCount: 100, angle: 60, spread: 85, origin: { x: 0, y: 0.6 } });
-      confetti({ particleCount: 100, angle: 120, spread: 85, origin: { x: 1, y: 0.6 } });
-      confetti({ particleCount: 110, spread: 120, origin: { x: 0.5, y: 0.5 } });
+      confetti({ particleCount: 65, angle: 60, spread: 80, origin: { x: 0, y: 0.6 } });
+      confetti({ particleCount: 65, angle: 120, spread: 80, origin: { x: 1, y: 0.6 } });
+      confetti({ particleCount: 75, spread: 115, origin: { x: 0.5, y: 0.5 } });
 
       const screenW = window.innerWidth;
       const screenH = window.innerHeight;
       const isMobile = screenW < 640;
-      const cardSize = isMobile ? 128 : 172;
+      const cardSize = isMobile ? 112 : 168;
 
       memoryPhotos.forEach((src, i) => {
         const wrapper = document.createElement('div');
@@ -1864,8 +1857,8 @@ Happy Level 22, Sayang. Sampai ketemu di waktu luang berikutnya! Cepet pulang ya
         wrapper.style.top = (screenH / 2 - cardSize / 2) + 'px';
         wrapper.style.zIndex = 1000 + i;
 
-        const maxOffsetX = (screenW / 2) - (cardSize * 0.55);
-        const maxOffsetY = (screenH / 2) - (cardSize * 0.65);
+        const maxOffsetX = (screenW / 2) - (cardSize * 0.56);
+        const maxOffsetY = (screenH / 2) - (cardSize * 0.66);
 
         const tx = (Math.random() * 2 - 1) * maxOffsetX;
         const ty = (Math.random() * 2 - 1) * maxOffsetY;
@@ -1875,14 +1868,14 @@ Happy Level 22, Sayang. Sampai ketemu di waktu luang berikutnya! Cepet pulang ya
         wrapper.style.setProperty('--tx', `${tx}px`);
         wrapper.style.setProperty('--ty', `${ty}px`);
         wrapper.style.setProperty('--rot', rot);
-        wrapper.style.transform = 'translate(0px, 0px) scale(0.1)';
+        wrapper.style.transform = 'translate3d(0px, 0px, 0) scale(0.1)';
         wrapper.style.opacity = '0';
 
         const card = document.createElement('div');
         card.className = 'burst-photo-card';
         card.style.setProperty('--rot', rot);
         card.style.setProperty('--float-dur', floatDur);
-        card.innerHTML = `<img src="${src}" alt="Memory ${i + 1}" onerror="this.src='dimas.jpeg'">`;
+        card.innerHTML = `<img src="${src}" alt="Memory ${i + 1}" decoding="async" onerror="this.src='dimas.jpeg'">`;
 
         wrapper.appendChild(card);
 
@@ -1896,8 +1889,8 @@ Happy Level 22, Sayang. Sampai ketemu di waktu luang berikutnya! Cepet pulang ya
 
         setTimeout(() => {
           wrapper.style.opacity = '1';
-          wrapper.style.transform = `translate(${tx}px, ${ty}px) scale(1)`;
-        }, 25 + i * 38);
+          wrapper.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(1)`;
+        }, 20 + i * 32);
       });
     }
 
@@ -1922,7 +1915,7 @@ Happy Level 22, Sayang. Sampai ketemu di waktu luang berikutnya! Cepet pulang ya
           </div>
         `;
         playLevelUpMelody();
-        confetti({ particleCount: 110, spread: 80, origin: { y: 0.7 } });
+        confetti({ particleCount: 95, spread: 80, origin: { y: 0.7 } });
         return;
       }
 
@@ -1963,7 +1956,7 @@ Happy Level 22, Sayang. Sampai ketemu di waktu luang berikutnya! Cepet pulang ya
 
         fb.style.color = 'var(--accent-green)';
         fb.textContent = '🎯 HEADSHOT! -100 HP!';
-        confetti({ particleCount: 40, spread: 55, origin: { y: 0.7 } });
+        confetti({ particleCount: 35, spread: 55, origin: { y: 0.7 } });
 
         setTimeout(() => {
           bossEmoji.textContent = '👾';
@@ -1997,13 +1990,13 @@ Happy Level 22, Sayang. Sampai ketemu di waktu luang berikutnya! Cepet pulang ya
     let lastSpark = 0;
     document.addEventListener('mousemove', (e) => {
       const now = Date.now();
-      if (now - lastSpark < 65) return;
+      if (now - lastSpark < 75) return;
       lastSpark = now;
       createSpark(e.clientX, e.clientY);
     });
 
     document.addEventListener('click', (e) => {
-      for (let i = 0; i < 5; i++) {
+      for (let i = 0; i < 4; i++) {
         createSpark(
           e.clientX + (Math.random() * 28 - 14),
           e.clientY + (Math.random() * 28 - 14)
@@ -2038,13 +2031,14 @@ Happy Level 22, Sayang. Sampai ketemu di waktu luang berikutnya! Cepet pulang ya
     resizeCanvas();
 
     const colors = ['#38bdf8', '#fbbf24', '#ff4655', '#a855f7', '#4ade80'];
-    for (let i = 0; i < 95; i++) {
+    const totalStars = window.innerWidth < 640 ? 50 : 85;
+    for (let i = 0; i < totalStars; i++) {
       particles.push({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
         r: Math.random() * 2.8 + 0.9,
-        dx: (Math.random() - 0.5) * 0.8,
-        dy: (Math.random() - 0.5) * 0.8,
+        dx: (Math.random() - 0.5) * 0.75,
+        dy: (Math.random() - 0.5) * 0.75,
         color: colors[Math.floor(Math.random() * colors.length)],
         alpha: Math.random() * 0.85 + 0.15,
         pulseSpeed: Math.random() * 0.03 + 0.01
